@@ -72,7 +72,7 @@ window.BTC_CONTENT = {
         "title": "Combination Cards",
         "source": ""
       },
-      "art": "assets/image/character-traveler.png",
+      "art": "assets/image/character-Traveler.png",
       "thumbnail": "assets/image/character-thumb-traveler.jpg",
       "background": "assets/image/character-bg-white.png",
       "quote": "“A soul without a banner, wandering through a world of forgotten destinies.”",
@@ -217,7 +217,7 @@ window.BTC_CONTENT = {
         "title": "Sync Attack",
         "source": ""
       },
-      "art": "assets/image/character-noelle.png",
+      "art": "assets/image/character-Noelle.png",
       "thumbnail": "assets/image/character-thumb-noelle.jpg",
       "background": "assets/image/character-bg-white.png",
       "quote": "“The answer is obvious. I simply don't understand why everyone else finds it complicated.”",
@@ -333,7 +333,7 @@ window.BTC_CONTENT = {
         "title": "Power Attack",
         "source": ""
       },
-      "art": "assets/image/character-senna.png",
+      "art": "assets/image/character-Senna.png",
       "thumbnail": "assets/image/character-thumb-senna.jpg",
       "background": "assets/image/character-bg-white.png",
       "quote": "“If it can be hit, it can be smashed! Now, where's my next target?”",
