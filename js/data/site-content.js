@@ -449,7 +449,7 @@ window.BTC_CONTENT = {
     {
       "id": "video-1",
       "title": "Trailer 1",
-      "image": "assets/image/C-V-TrailerEn_2_tumb.png",
+      "image": "assets/image/C-V-TrailerEn_2_tumb.jpg",
       "source": "assets/video/C-V-TrailerEn_2.mp4",
       "published": true
     }/*,
