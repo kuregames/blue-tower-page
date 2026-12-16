@@ -72,7 +72,7 @@ window.BTC_CONTENT = {
         "title": "Combination Cards",
         "source": ""
       },
-      "art": "assets/image/character-Traveler.png",
+      "art": "assets/image/character-traveler.png",
       "thumbnail": "assets/image/character-thumb-traveler.jpg",
       "background": "assets/image/character-bg-white.png",
       "quote": "“A soul without a banner, wandering through a world of forgotten destinies.”",
@@ -217,7 +217,7 @@ window.BTC_CONTENT = {
         "title": "Sync Attack",
         "source": ""
       },
-      "art": "assets/image/character-Noelle.png",
+      "art": "assets/image/character-noelle.png",
       "thumbnail": "assets/image/character-thumb-noelle.jpg",
       "background": "assets/image/character-bg-white.png",
       "quote": "“The answer is obvious. I simply don't understand why everyone else finds it complicated.”",
@@ -333,7 +333,7 @@ window.BTC_CONTENT = {
         "title": "Power Attack",
         "source": ""
       },
-      "art": "assets/image/character-Senna.png",
+      "art": "assets/image/character-senna.png",
       "thumbnail": "assets/image/character-thumb-senna.jpg",
       "background": "assets/image/character-bg-white.png",
       "quote": "“If it can be hit, it can be smashed! Now, where's my next target?”",
@@ -449,7 +449,7 @@ window.BTC_CONTENT = {
     {
       "id": "video-1",
       "title": "Trailer 1",
-      "image": "assets/video/C-V-TrailerEn_2_tumb.png",
+      "image": "assets/image/C-V-TrailerEn_2_tumb.png",
       "source": "assets/video/C-V-TrailerEn_2.mp4",
       "published": true
     }/*,
