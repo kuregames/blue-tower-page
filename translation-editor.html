@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>BTC — Tabel Terjemahan Manual</title>
+  <link rel="stylesheet" href="css/translation-editor.css">
+</head><body><main>
+  <h1>Tabel terjemahan manual</h1>
+  <p>Isi kolom bahasa, termasuk 한국어 untuk Korea. Teks Inggris diambil dari sumber website. ID, gambar, video, dan tata letak tidak diubah oleh tabel ini.</p>
+  <ol><li>Edit terjemahan di tabel, atau impor CSV dengan kolom <code id="csv-columns">key,en,id,ja,zh,ko</code>.</li><li>Klik <strong>Unduh site-translations.js</strong>.</li><li>Ganti berkas <code>js/data/site-translations.js</code> dalam folder website dengan hasil unduhan, lalu muat ulang website. Perubahan belum tersimpan sebelum langkah ini selesai.</li></ol>
+  <p>Untuk mengubah teks Inggris konten, edit <code>js/data/site-content.js</code> lalu buka ulang editor. Jika teks Inggris berubah, terjemahan lama untuk baris itu dikosongkan agar dapat ditinjau ulang. Editor tidak menerjemahkan otomatis.</p>
+  <nav aria-label="Kontrol tabel">
+    <a href="index2.html">Buka Main</a>
+    <button type="button" id="save-js">Unduh site-translations.js</button>
+    <button type="button" id="export-csv">Ekspor CSV</button>
+    <label class="file-label">Impor CSV <input type="file" id="import-csv" accept=".csv,text/csv"></label>
+  </nav>
+  <p id="editor-status" role="status"></p>
+  <div class="filters"><label>Cari key / teks <input type="search" id="search" placeholder="Contoh: worldDetails atau Download"></label><label><input type="checkbox" id="missing-only"> Hanya yang belum lengkap</label></div>
+  <div class="table-scroll"><table><thead id="translation-head"></thead><tbody id="translation-rows"></tbody></table></div>
+  <p>File CSV dapat diedit melalui Excel/Google Sheets sebagai UTF-8, lalu diimpor kembali. Kolom kosong menggunakan fallback Inggris. Tabel ini adalah alat editor lokal; tidak ada login atau pengiriman terjemahan ke layanan lain.</p>
+</main>
+<script src="js/data/site-content.js"></script><script src="js/data/site-settings.js"></script><script src="js/data/site-translations.js"></script>
+<script src="js/core/localization.js"></script><script src="js/pages/translation-editor.js"></script>
+</body></html>

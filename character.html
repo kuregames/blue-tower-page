@@ -1,12 +1,16 @@
 <!doctype html>
+<!-- PETUNJUK EDIT: README_MULAI_DI_SINI.md. Desain dan isi sumber lama dipertahankan. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Characters | Blue Tower Chronicle</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- CSS asli dipertahankan. Perbaikan terarah dan state komponen: -->
+  <link rel="stylesheet" href="css/site-oop.css">
 </head>
-<body>
+<body class="btc-site btc-character" data-btc-page="character">
+  <!-- A. HEADER / MENU — HeaderPanel mengatur CTA; menu dan aksi memakai komponen bersama -->
   <header class="site-header">
     <a href="index.html#main" class="brand" aria-label="Home"><span>Logo</span></a>
     <nav class="nav" aria-label="Primary navigation">
@@ -18,14 +22,16 @@
     </nav>
     <div class="header-actions">
       <button class="icon-btn" aria-label="Language">◎</button>
-      <button class="icon-btn" aria-label="Notifications">●</button>
-      <button class="icon-btn" aria-label="Share">⌯</button>
+      <a class="icon-btn" data-social-key="YouTube" aria-label="YouTube"></a>
+      <a class="icon-btn" data-social-key="X" aria-label="X / Twitter"></a>
       <button class="icon-btn" aria-label="Music">♬</button>
-      <button class="cta">Apply for CBT</button>
+      <button class="cta" data-header-cta data-action="downloads">Download Demo</button>
     </div>
   </header>
 
+  <!-- B. PROFIL — CharacterPage + CharacterProfileView; bukan daftar karakter statis -->
   <main class="character-page" data-character-page>
+    <div class="btc-profile-module" data-profile-module>
     <div class="character-bg-art" data-character-bg></div>
     <div class="character-map" aria-hidden="true"></div>
 
@@ -65,8 +71,10 @@
         <small>Others</small>
       </button>
     </aside>
+      </div>
   </main>
 
+  <!-- G. FOOTER — tautan diatur di site-settings.js -->
   <footer class="footer">
     <div class="footer-socials">
       <a href="#" aria-label="YouTube">▶</a>
@@ -84,180 +92,25 @@
     <p>© Company Name. All Rights Reserved.</p>
   </footer>
 
-  <script>
-    const characters = [
-      {
-        name: 'Rei',
-        faction: 'Blue Door',
-        art: 'assets/image/character-01.png',
-        thumb: 'assets/image/character-thumb-01.jpg',
-        bg: 'assets/image/character-bg-01.png',
-        mapColorStart: 'rgba(219, 239, 255, 0.94)',
-        mapColorEnd: 'rgba(247, 251, 255, 0.98)',
-        quote: '“The weakest door is still a way forward.”',
-        desc: 'Rei is an ordinary boy who enters the Blue Tower after a mysterious door appears during a desperate escape. With no inherited power, he survives by reading the battlefield and choosing the right cards at the right time.'
-      },
-      {
-        name: 'Lyra',
-        faction: 'Blue Door',
-        art: 'assets/image/character-02.png',
-        thumb: 'assets/image/character-thumb-02.jpg',
-        bg: 'assets/image/character-bg-02.png',
-        mapColorStart: 'rgba(228, 236, 249, 0.94)',
-        mapColorEnd: 'rgba(250, 250, 255, 0.98)',
-        quote: '“Duty is quiet. Rebellion is quieter.”',
-        desc: 'Chosen as guardian of a forgotten floor, Lyra walks between oath and awakening. Her role centers on protection, block, and holding the line when the tower pushes back.'
-      },
-      {
-        name: 'Selva',
-        faction: 'Black Door',
-        art: 'assets/image/character-03.png',
-        thumb: 'assets/image/character-thumb-03.jpg',
-        bg: 'assets/image/character-bg-03.png',
-        mapColorStart: 'rgba(231, 220, 247, 0.94)',
-        mapColorEnd: 'rgba(251, 246, 255, 0.98)',
-        quote: '“A beautiful song can still be poison.”',
-        desc: 'Once a Tower-attuned performer, Selva returned from erasure with melodies that weaken enemies over time. She specializes in debuff pressure and poison-style control.'
-      },
-      {
-        name: 'Senna',
-        faction: 'White Door',
-        art: 'assets/image/character-02.png',
-        thumb: 'assets/image/character-thumb-02.jpg',
-        bg: 'assets/image/character-bg-02.png',
-        mapColorStart: 'rgba(255, 248, 225, 0.94)',
-        mapColorEnd: 'rgba(255, 253, 245, 0.98)',
-        quote: '“Small footsteps can still shake the tower.”',
-        desc: 'Senna is a cursed child rescued by the Moonshade Coven. Her innocent smile hides a titanic shadow entity, making her a dangerous block breaker when enemies try to hide behind defense.'
-      }
-    ];
-
-    const page = document.querySelector('[data-character-page]');
-    const bg = document.querySelector('[data-character-bg]');
-    const characterMap = document.querySelector('.character-map');
-    const art = document.querySelector('[data-character-art]');
-    const nameEl = document.querySelector('[data-character-name]');
-    const factionEl = document.querySelector('[data-character-faction]');
-    const quoteEl = document.querySelector('[data-character-quote]');
-    const descEl = document.querySelector('[data-character-desc]');
-    const thumbList = document.querySelector('[data-character-thumbs]');
-    const factionButtons = [...document.querySelectorAll('[data-faction-button]')];
-    let activeIndex = 0;
-    let activeFaction = 'Blue Door';
-    let thumbWindowStart = 0;
-    const visibleThumbCount = 3;
-
-    function getFactionMembers() {
-      if (activeFaction === 'Others') {
-        return characters.map((character, index) => ({ character, index }));
-      }
-
-      const members = characters
-        .map((character, index) => ({ character, index }))
-        .filter((item) => item.character.faction === activeFaction);
-
-      if (members.length > 0) {
-        return members;
-      }
-
-      return characters.map((character, index) => ({ character, index }));
-    }
-
-    function renderThumbs() {
-      thumbList.innerHTML = '';
-      const members = getFactionMembers();
-      const maxStart = Math.max(0, members.length - visibleThumbCount);
-      thumbWindowStart = Math.min(Math.max(thumbWindowStart, 0), maxStart);
-      members.slice(thumbWindowStart, thumbWindowStart + visibleThumbCount).forEach(({ character, index }) => {
-        const button = document.createElement('button');
-        button.className = `thumb${index === activeIndex ? ' active' : ''}`;
-        button.type = 'button';
-        button.dataset.characterButton = index;
-        button.innerHTML = `
-          <span class="thumb-frame"></span>
-          <span class="thumb-artwork">
-            <img src="${character.thumb}" alt="${character.name} thumbnail">
-          </span>
-          <span class="thumb-line"></span>
-          <span class="thumb-ring"></span>
-        `;
-        button.addEventListener('click', () => renderCharacter(index));
-        thumbList.appendChild(button);
-      });
-    }
-
-    function syncThumbWindowToActive() {
-      const members = getFactionMembers();
-      const localIndex = members.findIndex((item) => item.index === activeIndex);
-      const maxStart = Math.max(0, members.length - visibleThumbCount);
-
-      if (localIndex < 0) {
-        thumbWindowStart = 0;
-        return;
-      }
-
-      if (localIndex < thumbWindowStart) {
-        thumbWindowStart = localIndex;
-      } else if (localIndex >= thumbWindowStart + visibleThumbCount) {
-        thumbWindowStart = localIndex - visibleThumbCount + 1;
-      }
-
-      thumbWindowStart = Math.min(Math.max(thumbWindowStart, 0), maxStart);
-    }
-
-    function renderCharacter(index) {
-      activeIndex = (index + characters.length) % characters.length;
-      const character = characters[activeIndex];
-      syncThumbWindowToActive();
-      page.classList.add('is-changing');
-      window.setTimeout(() => {
-        bg.classList.remove('is-entering');
-        art.classList.remove('is-entering');
-        bg.style.setProperty('--profile-bg', `url("${character.bg}")`);
-        bg.style.backgroundImage = `url("${character.bg}")`;
-        characterMap.style.setProperty('--character-map-color-start', character.mapColorStart);
-        characterMap.style.setProperty('--character-map-color-end', character.mapColorEnd);
-        art.src = character.art;
-        art.alt = `${character.name} character portrait`;
-        nameEl.textContent = character.name;
-        factionEl.textContent = character.faction;
-        quoteEl.textContent = character.quote;
-        descEl.textContent = character.desc;
-        renderThumbs();
-        factionButtons.forEach((button) => button.classList.toggle('active', button.dataset.factionButton === activeFaction));
-        void bg.offsetWidth;
-        requestAnimationFrame(() => {
-          page.classList.remove('is-changing');
-          bg.classList.add('is-entering');
-          art.classList.add('is-entering');
-        });
-      }, 180);
-    }
-
-    factionButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        activeFaction = button.dataset.factionButton;
-        thumbWindowStart = 0;
-        const [firstMember] = getFactionMembers();
-        renderCharacter(firstMember.index);
-      });
-    });
-    document.querySelector('[data-prev-character]').addEventListener('click', () => {
-      const members = getFactionMembers();
-      if (members.length === 0) return;
-      thumbWindowStart = Math.max(0, thumbWindowStart - 1);
-      const nextMember = members[thumbWindowStart];
-      renderCharacter(nextMember.index);
-    });
-    document.querySelector('[data-next-character]').addEventListener('click', () => {
-      const members = getFactionMembers();
-      if (members.length === 0) return;
-      const maxStart = Math.max(0, members.length - visibleThumbCount);
-      thumbWindowStart = Math.min(maxStart, thumbWindowStart + 1);
-      const nextMember = members[thumbWindowStart];
-      renderCharacter(nextMember.index);
-    });
-    renderCharacter(0);
-  </script>
+  <!-- H. BOOTSTRAP OOP — urutan dependency; jangan memanggil main.js/world.js lama bersamaan. -->
+  <script src="js/data/site-content.js"></script>
+  <script src="js/data/site-settings.js"></script>
+  <script src="js/data/site-translations.js"></script>
+  <script src="js/core/models.js"></script>
+  <script src="js/core/component.js"></script>
+  <script src="js/core/localization.js"></script>
+  <script src="js/core/analytics.js"></script>
+  <script src="js/components/site-ui.js"></script>
+  <script src="js/components/social-links.js"></script>
+  <script src="js/components/header-panel.js"></script>
+  <script src="js/components/language-controller.js"></script>
+  <script src="js/components/analytics-controller.js"></script>
+  <script src="js/components/carousels.js"></script>
+  <script src="js/core/features.js"></script>
+  <script src="js/pages/home-page.js"></script>
+  <script src="js/pages/character-page.js"></script>
+  <script src="js/components/character-feature.js"></script>
+  <script src="js/pages/content-pages.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

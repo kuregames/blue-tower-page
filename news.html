@@ -1,12 +1,16 @@
 <!doctype html>
+<!-- PETUNJUK EDIT: README_MULAI_DI_SINI.md. Desain dan isi sumber lama dipertahankan. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News | Blue Tower Chronicle</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- CSS asli dipertahankan. Perbaikan terarah dan state komponen: -->
+  <link rel="stylesheet" href="css/site-oop.css">
 </head>
-<body>
+<body class="btc-site btc-news" data-btc-page="news">
+  <!-- A. HEADER / MENU — HeaderPanel mengatur CTA; menu dan aksi memakai komponen bersama -->
   <header class="site-header">
     <a href="index.html#main" class="brand" aria-label="Home"><span>Blue Tower Chronicle</span></a>
     <nav class="nav" aria-label="Primary navigation">
@@ -18,13 +22,14 @@
     </nav>
     <div class="header-actions">
       <button class="icon-btn" aria-label="Language">◎</button>
-      <button class="icon-btn" aria-label="Notifications">●</button>
-      <button class="icon-btn" aria-label="Share">⌯</button>
+      <a class="icon-btn" data-social-key="YouTube" aria-label="YouTube"></a>
+      <a class="icon-btn" data-social-key="X" aria-label="X / Twitter"></a>
       <button class="icon-btn is-muted" aria-label="Music">♬</button>
-      <button class="cta">Apply for CBT</button>
+      <button class="cta" data-header-cta data-action="downloads">Download Demo</button>
     </div>
   </header>
 
+  <!-- B. NEWS — NewsPage; data news + filter kategori -->
   <main class="page-news">
     <section class="news-inner" aria-label="News list">
       <div class="page-tabs" role="tablist" aria-label="News filter">
@@ -98,6 +103,7 @@
     </section>
   </main>
 
+  <!-- G. FOOTER — tautan diatur di site-settings.js -->
   <footer class="site-footer">
     <div class="footer-socials">
       <a href="#" aria-label="YouTube">▶</a>
@@ -116,19 +122,25 @@
     <p>© Blue Tower Chronicle. All Rights Reserved.</p>
   </footer>
 
-  <script>
-    const filterButtons = [...document.querySelectorAll('[data-news-filter]')];
-    const newsItems = [...document.querySelectorAll('[data-news-item]')];
-
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.newsFilter;
-        filterButtons.forEach((item) => item.classList.toggle('active', item === button));
-        newsItems.forEach((item) => {
-          item.hidden = filter !== 'all' && item.dataset.newsKind !== filter;
-        });
-      });
-    });
-  </script>
+  <!-- H. BOOTSTRAP OOP — urutan dependency; jangan memanggil main.js/world.js lama bersamaan. -->
+  <script src="js/data/site-content.js"></script>
+  <script src="js/data/site-settings.js"></script>
+  <script src="js/data/site-translations.js"></script>
+  <script src="js/core/models.js"></script>
+  <script src="js/core/component.js"></script>
+  <script src="js/core/localization.js"></script>
+  <script src="js/core/analytics.js"></script>
+  <script src="js/components/site-ui.js"></script>
+  <script src="js/components/social-links.js"></script>
+  <script src="js/components/header-panel.js"></script>
+  <script src="js/components/language-controller.js"></script>
+  <script src="js/components/analytics-controller.js"></script>
+  <script src="js/components/carousels.js"></script>
+  <script src="js/core/features.js"></script>
+  <script src="js/pages/home-page.js"></script>
+  <script src="js/pages/character-page.js"></script>
+  <script src="js/components/character-feature.js"></script>
+  <script src="js/pages/content-pages.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

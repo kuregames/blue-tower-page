@@ -1,0 +1,224 @@
+/*
+ * K. PENGATURAN TAMPILAN TAMBAHAN — DESAIN ASLI TETAP DI style.css
+ * RESPONSIBILITY: state tombol, dialog, dan perbaikan posisi/responsivitas.
+ * DOES NOT: mengganti palet, ilustrasi, urutan section, atau desain dasar website.
+ * INBOUND: class/atribut yang dipasang controller. OUTBOUND: tampilan komponen.
+ * Selector diawali .btc-site: index.html sementara tidak memakai file ini.
+ */
+
+/* A. ANGKA TAMPILAN YANG BISA DISESUAIKAN */
+.btc-site {
+  --btc-faction-width: 190px;
+  --btc-profile-height: 1080px;
+  --btc-copy-left: clamp(560px, 55.2083vw, 1060px);
+  --btc-thumb-width: 80px;
+  --btc-thumb-height: 143px;
+}
+.btc-site button:disabled { cursor: default; opacity: .35; }
+.btc-site [data-action] { cursor: pointer; }
+.btc-site button:focus-visible,
+.btc-site a:focus-visible,
+.btc-site [role="button"]:focus-visible { outline: 3px solid #73b6ff; outline-offset: 4px; }
+.btc-site [hidden] { display: none !important; }
+.btc-site a.index-news-row { text-decoration:none; color:inherit; }
+.btc-site a.index-world-card { display:block; text-decoration:none; }
+.btc-site a.index-world-card[aria-disabled="true"] { cursor:default; }
+.btc-profile-module { display:contents; }
+.btc-character .character-page[data-btc-profile-active="false"] { height:auto; min-height:0; padding-bottom:32px; }
+.btc-site [data-btc-hide-factions="true"] .faction-rail,
+.btc-site [data-btc-hide-selector="true"] .character-thumbs,
+.btc-site [data-btc-hide-share="true"] .share-character,
+.btc-site [data-btc-hide-playstyle="true"] .btc-character-play-style,
+.btc-site [data-btc-hide-carousel="true"] .world-frame,
+.btc-site [data-btc-hide-carousel="true"] .world-page-dots,
+.btc-site [data-btc-hide-copy="true"] .world-page-copy,
+.btc-site [data-btc-hide-filters="true"] .page-tabs,
+.btc-site [data-btc-hide-pagination="true"] .bottom-rail { display:none !important; }
+.btc-site .btc-custom-section { padding:96px clamp(24px,8vw,140px); min-height:0; }
+.btc-site .btc-content-module { display:grid; grid-template-columns:1fr; gap:32px; min-height:0; padding:96px clamp(24px,8vw,140px); }
+.btc-site .btc-content-copy { max-width:900px; margin:auto; width:100%; }
+.btc-site .btc-content-copy .title { text-align:left; }
+.btc-site .btc-content-text { font-size:18px; line-height:1.7; white-space:pre-wrap; }
+.btc-site .btc-content-image { display:block; width:100%; max-height:600px; object-fit:contain; }
+.btc-site .btc-content-link { display:inline-flex; align-items:center; min-height:44px; padding:12px 24px; margin:8px 16px 8px 0; background:#eef5ff; color:#182b47; border-radius:4px; }
+.btc-site .btc-content-link[aria-disabled="true"] { opacity:.4; cursor:default; }
+
+/* G. PROFIL LENGKAP SEBAGAI SECTION MANDIRI, TERMASUK DI MAIN */
+.btc-site .btc-character-host { padding:0; min-height:0; scroll-margin-top:76px; }
+.btc-site .btc-analytics-consent { position:fixed; bottom:16px; left:16px; right:16px; z-index:150; max-width:620px; padding:18px; background:#141820; color:#fff; border:1px solid #90b8ed; border-radius:6px; box-shadow:0 8px 32px #0007; }
+.btc-site .btc-analytics-consent p { margin:0 0 14px; font-size:16px; line-height:1.5; }
+.btc-site .btc-analytics-consent button { min-height:44px; padding:10px 18px; margin:0 12px 4px 0; border:1px solid #9ac4ff; background:#eef5ff; color:#182a43; border-radius:4px; cursor:pointer; }
+.btc-site .btc-analytics-preferences { border:0; background:transparent; color:inherit; font:inherit; padding:0; cursor:pointer; text-decoration:underline; }
+.btc-site .btc-character-host .character-page { height:var(--btc-profile-height); min-height:100vh; }
+.btc-site[data-btc-size="desktop"] .btc-character-host .character-portrait { left:clamp(20px,14.0625vw,270px); width:clamp(440px,40.1042vw,770px); }
+.btc-site[data-btc-size="desktop"] .btc-character-host .character-page .character-copy {
+  margin-left:var(--btc-copy-left); width:min(600px,calc(100vw - var(--btc-copy-left) - var(--btc-faction-width) - 30px));
+}
+.btc-site[data-btc-size="desktop"] .btc-character-host .character-page .character-thumbs {
+  top:auto; left:var(--btc-copy-left); bottom:118px; width:max-content;
+  max-width:calc(100% - var(--btc-copy-left) - var(--btc-faction-width) - 24px);
+}
+.btc-site .btc-character-host .character-page .thumb-list { width:auto; max-width:100%; flex:0 1 auto; overflow:visible; }
+.btc-site .btc-character-host .character-page .thumb { flex:0 0 var(--btc-thumb-width); width:var(--btc-thumb-width); height:var(--btc-thumb-height); }
+.btc-site .btc-character-host .character-page .thumb-arrow { flex:0 0 36px; width:36px; height:44px; }
+.btc-site .btc-character-host .character-thumbs { gap:8px; }
+.btc-site .btc-character-host .faction-card small { overflow-wrap:anywhere; }
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-page { height:auto; min-height:100vh; padding-bottom:0; }
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-portrait {
+  position:relative; inset:auto; width:min(78vw,420px); height:560px; margin:38px auto 0;
+}
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-page .character-copy { width:auto; margin:0; padding:20px 24px 0; }
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-page .character-thumbs {
+  position:relative; inset:auto; width:max-content; max-width:calc(100% - 32px); margin:28px auto; padding:8px 0; justify-content:center; overflow:visible;
+}
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-page .faction-rail {
+  position:relative; inset:auto; display:flex; gap:12px; width:100%; padding:18px; overflow-x:auto;
+}
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-page .faction-card { flex:0 0 150px; height:150px; margin:0; }
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-map { right:0; width:100%; }
+.btc-site:not([data-btc-size="desktop"]) .btc-character-host .character-bg-art { inset:76px 0 auto; height:42vh; }
+.btc-site[data-btc-size="mobile"] .btc-character-host .character-portrait { height:430px; }
+.btc-site[data-btc-size="mobile"] .btc-character-host .character-name { font-size:40px; line-height:1.15; overflow-wrap:anywhere; }
+
+/* B. TEKNIK MUNCUL DAN DURASI — NILAI DARI site-settings.js */
+.btc-site .section-reveal { transition-duration: var(--btc-reveal-duration, 850ms); }
+.btc-site[data-btc-reveal="fade"].js-reveal .section-reveal { transform: none; }
+.btc-site [data-btc-effect] { transition-duration: var(--btc-transition-duration, 220ms); }
+.btc-site .hero-slide[data-btc-effect] { transition-duration: var(--btc-transition-duration,700ms), calc(var(--btc-transition-duration,700ms) * 2); }
+.btc-site .hero-slide[data-btc-effect="fade"] { transform: none; }
+.btc-site [data-btc-effect="none"],
+.btc-site [data-btc-effect="none"] * { transition: none !important; animation: none !important; }
+.btc-site .is-changing[data-btc-effect="fade"],
+.btc-site .switching[data-btc-effect="fade"] { transform: none; }
+.btc-site .is-changing[data-btc-effect="fade"] .character-bg-art,
+.btc-site .is-changing[data-btc-effect="fade"] .character-portrait img,
+.btc-site .is-changing[data-btc-effect="fade"] .character-copy,
+.btc-site .switching[data-btc-effect="fade"] img,
+.btc-site .switching[data-btc-effect="fade"] .index-character-symbol { transform: none; }
+.btc-site [data-btc-effect="fade"] .is-entering { animation: btc-fade-in 420ms ease both; }
+.btc-site [data-btc-effect] .character-copy,
+.btc-site [data-btc-effect] .character-bg-art,
+.btc-site [data-btc-effect] .character-portrait img { transition-duration: var(--btc-transition-duration,180ms); }
+@keyframes btc-fade-in { from { opacity:0; } to { opacity:1; } }
+
+/* C. MENU RESPONSIF — breakpoint hanya diedit di site-settings.js */
+.btc-site .btc-menu-toggle { display: none; }
+.btc-site[data-btc-size="desktop"] .site-header .nav { display: flex; }
+.btc-site[data-btc-size="desktop"] .header-actions { display: flex; }
+.btc-site:not([data-btc-size="desktop"]) .site-header { padding: 0 18px; }
+.btc-site:not([data-btc-size="desktop"]) .site-header .nav { display: none; }
+.btc-site:not([data-btc-size="desktop"]) .header-actions { display: none; }
+.btc-site:not([data-btc-size="desktop"]) .btc-menu-toggle {
+  display: inline-flex; align-items:center; justify-content:center;
+  width:44px; height:44px; margin-left:auto; border:1px solid #7c8a9d;
+  border-radius:4px; background:transparent; color:#fff; font-size:25px; cursor:pointer;
+}
+.btc-site:not([data-btc-size="desktop"]) .btc-menu-open .nav {
+  display:flex; position:absolute; left:0; right:0; top:76px;
+  margin:0; padding:24px; flex-direction:column; align-items:flex-start; gap:24px;
+  background:#141414; border-top:1px solid #49515f;
+}
+
+/* D. PROFIL: ANCHOR RESPONSIF, BUKAN KOORDINAT TETAP DI LUAR LAYAR */
+.btc-site .btc-character-play-style {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; max-width:100%; margin:0 12px 12px 0; padding:14px 22px;
+  border:2px solid #273c57; border-radius:4px; background:#eef5ff; color:#182b47;
+  font:inherit; font-size:14px; font-weight:800; cursor:pointer;
+  white-space:normal; overflow-wrap:anywhere;
+}
+.btc-character[data-btc-size="desktop"] .character-page {
+  height:var(--btc-profile-height); min-height:100vh;
+}
+.btc-character[data-btc-size="desktop"] .character-portrait {
+  left:clamp(20px,14.0625vw,270px); width:clamp(440px,40.1042vw,770px);
+}
+.btc-character[data-btc-size="desktop"] .character-page .character-copy {
+  margin-left:var(--btc-copy-left);
+  width:min(600px, calc(100vw - var(--btc-copy-left) - var(--btc-faction-width) - 30px));
+}
+.btc-character[data-btc-size="desktop"] .character-page .character-thumbs {
+  top:auto; left:var(--btc-copy-left); bottom:118px; width:max-content;
+  max-width:calc(100% - var(--btc-copy-left) - var(--btc-faction-width) - 24px);
+}
+.btc-character .character-page .thumb-list { width:auto; max-width:100%; flex:0 1 auto; overflow:visible; }
+.btc-character .character-page .thumb { flex:0 0 var(--btc-thumb-width); width:var(--btc-thumb-width); height:var(--btc-thumb-height); }
+.btc-character .character-page .thumb-arrow { flex:0 0 36px; width:36px; height:44px; }
+.btc-character .character-page .thumb-arrow:disabled:hover { transform:none; }
+.btc-character .character-thumbs { gap:8px; }
+.btc-character .faction-card small { overflow-wrap:anywhere; }
+.btc-character .btc-empty-faction .character-copy { min-height:250px; }
+
+/* E. TABLET / MOBILE: KOMPOSISI ARTWORK, COPY, THUMBNAIL, DAN FACTION TETAP ADA */
+.btc-character:not([data-btc-size="desktop"]) .character-page { height:auto; min-height:100vh; padding-bottom:0; overflow:hidden; }
+.btc-character:not([data-btc-size="desktop"]) .character-portrait {
+  position:relative; inset:auto; width:min(78vw,420px); height:560px; margin:38px auto 0;
+}
+.btc-character:not([data-btc-size="desktop"]) .character-page .character-copy { width:auto; margin:0; padding:20px 24px 0; }
+.btc-character:not([data-btc-size="desktop"]) .character-page .character-thumbs {
+  position:relative; inset:auto; width:max-content; max-width:calc(100% - 32px);
+  margin:28px auto; padding:8px 0; justify-content:center; overflow:visible;
+}
+.btc-character:not([data-btc-size="desktop"]) .character-page .faction-rail {
+  position:relative; inset:auto; display:flex; gap:12px; width:100%; padding:18px; overflow-x:auto;
+}
+.btc-character:not([data-btc-size="desktop"]) .character-page .faction-card { flex:0 0 150px; height:150px; margin:0; }
+.btc-character:not([data-btc-size="desktop"]) .character-map { right:0; width:100%; }
+.btc-character:not([data-btc-size="desktop"]) .character-bg-art { inset:76px 0 auto; height:42vh; }
+.btc-character[data-btc-size="mobile"] .character-portrait { height:430px; }
+.btc-character[data-btc-size="mobile"] .character-name { font-size:40px; line-height:1.15; overflow-wrap:anywhere; }
+.btc-home:not([data-btc-size="desktop"]) .index-character-info { min-width:0; }
+.btc-home:not([data-btc-size="desktop"]) .index-character-selector { width:100%; gap:8px; }
+.btc-home:not([data-btc-size="desktop"]) .index-character-thumbs { min-width:0; max-width:100%; gap:12px; overflow-x:auto; padding:8px 5px; }
+.btc-home:not([data-btc-size="desktop"]) .index-character-thumb { flex:0 0 104px; width:104px; height:195px; }
+.btc-home:not([data-btc-size="desktop"]) .index-character-arrow { flex:0 0 36px; width:36px; height:60px; }
+.btc-home[data-btc-size="mobile"] .index-character-name { font-size:44px; overflow-wrap:anywhere; }
+.btc-home[data-btc-size="mobile"] .index-character-art { overflow:hidden; }
+.btc-home[data-btc-size="mobile"] .hero-cta {
+  left:50%; min-width:0; width:min(338px,calc(100% - 32px)); transform:translateX(-50%);
+}
+.btc-home[data-btc-size="mobile"].js-reveal .hero-cta.section-reveal { transform:translate(-50%,40px); }
+.btc-home[data-btc-size="mobile"].js-reveal .hero-cta.section-reveal.is-visible { transform:translate(-50%,0); }
+.btc-home[data-btc-size="mobile"] .hero-dots.section-reveal { transform:translateX(-50%); }
+.btc-home[data-btc-size="mobile"] .index-news-grid { gap:32px; min-width:0; }
+.btc-home[data-btc-size="mobile"] .index-news-row { grid-template-columns:auto 1fr; padding:12px 8px; font-size:16px; gap:8px; }
+.btc-home[data-btc-size="mobile"] .index-news-row time { grid-column:2; text-align:left; }
+.btc-home[data-btc-size="mobile"] .index-video-card h3,
+.btc-home[data-btc-size="mobile"] .index-asset-card h3 { overflow-wrap:anywhere; }
+.btc-site:not([data-btc-size="desktop"]) .footer { padding:48px 24px 64px; }
+
+/* F. DIALOG: OVERLAY SAJA; TIDAK MENGUBAH SUSUNAN HALAMAN */
+.btc-site .btc-dialog .modal-box { aspect-ratio:auto; max-height:85vh; overflow:auto; background:#141820; color:#fff; padding:28px; }
+.btc-site .btc-dialog .close { position:sticky; top:0; float:right; right:auto; z-index:1; min-width:44px; min-height:44px; font-size:32px; }
+.btc-site .btc-dialog-content { clear:both; }
+.btc-site .btc-dialog-title { margin:0 0 20px; font-size:24px; line-height:1.3; }
+.btc-site .btc-dialog-content p { font-size:16px; line-height:1.65; }
+.btc-site .btc-dialog-content video { width:100%; height:auto; max-height:65vh; }
+.btc-site .btc-dialog-image { display:block; width:100%; max-height:65vh; object-fit:contain; }
+.btc-site .btc-article-body { white-space:pre-wrap; }
+.btc-site .btc-download-link { display:inline-flex; min-height:48px; align-items:center; margin:8px 16px 8px 0; padding:12px 24px; background:#f4f7ff; color:#162134; border-radius:4px; }
+.btc-site[data-btc-size="mobile"] .modal { padding:16px; }
+.btc-site[data-btc-size="mobile"] .btc-dialog .modal-box { width:100%; padding:18px; }
+@media (prefers-reduced-motion: reduce) {
+  .btc-site *, .btc-site *::before, .btc-site *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+/* H. PILIHAN BAHASA — dropdown di bawah globe, tanpa menggeser section. */
+.btc-site .btc-language-control { position:relative; display:flex; align-items:center; }
+.btc-site .btc-language-control .icon-btn { display:inline-flex; align-items:center; justify-content:center; }
+.btc-site .btc-language-menu { position:absolute; right:0; top:calc(100% + 18px); width:220px; padding:8px; background:#fff; color:#262830; border:1px solid #d8dce4; border-radius:4px; box-shadow:0 8px 24px #0003; z-index:180; }
+.btc-site .btc-language-menu::before { content:''; position:absolute; right:10px; top:-8px; width:14px; height:14px; background:#fff; transform:rotate(45deg); }
+.btc-site .btc-language-menu button { display:block; position:relative; width:100%; min-height:44px; padding:10px 14px; border:0; border-radius:3px; background:transparent; color:inherit; font:16px/1.4 system-ui,sans-serif; text-align:left; cursor:pointer; }
+.btc-site .btc-language-menu button:hover,.btc-site .btc-language-menu button[aria-checked="true"] { background:#e8f0fc; color:#174b86; }
+.btc-site:not([data-btc-size="desktop"]) .header-actions { display:flex; order:1; margin-left:auto; }
+.btc-site:not([data-btc-size="desktop"]) .header-actions > :not(.btc-language-control) { display:none; }
+.btc-site:not([data-btc-size="desktop"]) .btc-menu-toggle { order:2; margin-left:12px; }
+.btc-site:not([data-btc-size="desktop"]) .btc-language-control .icon-btn { width:44px; height:44px; }
+.btc-site:not([data-btc-size="desktop"]) .btc-language-menu { right:-45px; }
+.btc-site:not([data-btc-size="desktop"]) .btc-language-menu::before { right:60px; }
+
+/* I. IKON TAUTAN RESMI — dua slot header dan satu baris footer. */
+.btc-site .btc-social-link { display:inline-flex; align-items:center; justify-content:center; color:inherit; text-decoration:none; }
+.btc-site .btc-social-link svg { display:block; flex-shrink:0; width:24px; height:24px; }
+.btc-site .header-actions .btc-social-link { cursor:pointer; }
+.btc-site .socials .btc-social-link,.btc-site .footer-socials .btc-social-link { min-width:44px; min-height:44px; }

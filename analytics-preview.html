@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>BTC — Meter uji lokal</title>
+  <link rel="stylesheet" href="css/analytics-preview.css">
+</head>
+<body>
+  <main>
+    <h1>Meter uji lokal</h1>
+    <p>Data uji dari tab/browser ini saja. Ini bukan dashboard seluruh pengunjung dan bukan laporan GA4.</p>
+    <p>Buka website dan lakukan interaksi di tab ini, lalu kembali ke halaman ini. Preview tidak mengirim event ke Google Analytics.</p>
+    <nav aria-label="Kontrol meter">
+      <a href="index2.html">Buka Main</a>
+      <button type="button" id="refresh">Perbarui</button>
+      <button type="button" id="export">Ekspor CSV</button>
+      <button type="button" id="clear">Hapus data uji tab ini</button>
+    </nav>
+    <p id="status" role="status"></p>
+    <dl id="summary"></dl>
+    <p>Klik download mengukur niat membuka berkas, bukan unduhan selesai. Rasio memakai sesi yang memiliki page view di buffer ini. Maksimum event mengikuti settings (bawaan: 1.000); ringkasan buffer bukan total historis.</p>
+    <div class="table-scroll"><table>
+      <caption>Event terbaru (maksimum 200 baris ditampilkan; CSV memuat seluruh buffer)</caption>
+      <thead><tr><th>Waktu</th><th>Event</th><th>Parameter</th></tr></thead>
+      <tbody id="events"></tbody>
+    </table></div>
+    <p>Untuk data pengunjung nyata gunakan properti GA4 <strong id="measurement"></strong> setelah versi ini diterbitkan dan pengunjung menyetujui analytics. Panduan: <code>docs/ANALYTICS.md</code>.</p>
+  </main>
+  <script src="js/data/site-settings.js"></script>
+  <script src="js/core/analytics.js"></script>
+  <script src="js/pages/analytics-preview.js"></script>
+</body>
+</html>

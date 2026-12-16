@@ -224,8 +224,8 @@
     .hero-play {
       position: absolute;
       z-index: 5;
-      left: 54px;
-      bottom: 172px;
+      right: 150px;
+      bottom: 100px;
       width: 88px;
       height: 88px;
       border: 2px solid rgba(255,255,255,0.85);
@@ -524,7 +524,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      clip-path: polygon(0 48%, 100% 24%, 100% 100%, 0 100%);
+      clip-path: polygon(0 20%, 100% 15%, 100% 100%, 0 100%);
     }
 
     .index-world-section .arrow {
@@ -552,6 +552,22 @@
     }
 
     .index-character-section .title {
+      position: relative;
+      z-index: 2;
+      color: white;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+      margin-top: 24px;
+    }
+
+    .index-world-section .title {
+      position: relative;
+      z-index: 2;
+      color: white;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+      margin-top: 24px;
+    }
+
+    .index-media-section .title {
       position: relative;
       z-index: 2;
       color: white;
@@ -635,7 +651,7 @@
 
     .index-character-name {
       margin: 0 0 42px;
-      font-size: 64px;
+      font-size: 40px;
       font-weight: 900;
       line-height: 1;
       transition: opacity 220ms ease;
@@ -1242,7 +1258,7 @@
 
     .character-page .character-desc {
       margin: 0 0 26px;
-      color: #1f2933;
+      color: var(--charct, #1f2933);
       max-height: 240px;
       padding-right: 10px;
       overflow-y: auto;
