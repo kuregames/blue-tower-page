@@ -416,33 +416,6 @@ window.BTC_CONTENT = {
       "category": "news",
       "body": "",
       "published": true
-    },
-    {
-      "id": "cbt-faq",
-      "title": "[CBT] Frequently Asked Questions (FAQ)",
-      "date": "2026.08.19",
-      "image": "assets/image/news-featured-02.jpg",
-      "category": "notices",
-      "body": "",
-      "published": true
-    },
-    {
-      "id": "cbt-recruitment",
-      "title": "[CBT] Tester Recruitment Announcement",
-      "date": "2026.08.19",
-      "image": "assets/image/news-featured-03.jpg",
-      "category": "notices",
-      "body": "",
-      "published": true
-    },
-    {
-      "id": "welcome",
-      "title": "Welcome to Blue Tower Chronicle",
-      "date": "2026.05.07",
-      "image": "assets/image/media-asset-01.jpg",
-      "category": "notices",
-      "body": "",
-      "published": true
     }*/
   ],
   "videos": [
